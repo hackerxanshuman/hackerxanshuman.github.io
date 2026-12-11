@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshu Gudhewar — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1f3a5f;
+    --navy-dark:#152a45;
+    --teal:#0f766e;
+    --text:#1a1a1a;
+    --muted:#6b7280;
+    --bg:#ffffff;
+    --bg-alt:#f8fafc;
+    --border:#e5e7eb;
+    --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .container{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-weight:800;font-size:1.05rem;color:var(--navy);letter-spacing:-.02em;}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--navy);}
+  @media(max-width:720px){.nav-links{display:none;}}
+
+  /* HERO */
+  header{padding:88px 0 72px;border-bottom:1px solid var(--border);}
+  .hero-eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:18px;
+  }
+  h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px;}
+  h1 span{color:var(--navy);}
+  .hero-desc{font-size:1.1rem;color:var(--muted);max-width:620px;margin-bottom:32px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 24px;border-radius:8px;font-weight:600;font-size:.92rem;
+    text-decoration:none;transition:all .2s;border:1.5px solid transparent;
+  }
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--navy-dark);transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--border);color:var(--text);background:#fff;}
+  .btn-ghost:hover{border-color:var(--navy);color:var(--navy);}
+
+  /* SECTIONS */
+  section{padding:72px 0;border-bottom:1px solid var(--border);}
+  section:nth-of-type(even){background:var(--bg-alt);}
+  .section-label{
+    font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:10px;
+  }
+  h2{font-size:1.85rem;font-weight:800;letter-spacing:-.02em;margin-bottom:14px;}
+  .section-intro{color:var(--muted);max-width:640px;margin-bottom:40px;font-size:1rem;}
+
+  /* SKILLS */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+  .skill-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px;
+  }
+  .skill-card h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin-bottom:14px;font-weight:700;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:.8rem;padding:5px 12px;border-radius:20px;
+    background:var(--bg-alt);color:#374151;border:1px solid var(--border);font-weight:500;
+  }
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{
+    content:'';position:absolute;left:7px;top:6px;bottom:6px;
+    width:2px;background:var(--border);
+  }
+  .tl-item{position:relative;padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-32px;top:6px;
+    width:16px;height:16px;border-radius:50%;background:#fff;
+    border:3px solid var(--navy);
+  }
+  .tl-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;}
+  .tl-title{font-weight:700;font-size:1.05rem;}
+  .tl-company{color:var(--teal);font-weight:600;font-size:.95rem;}
+  .tl-date{font-size:.82rem;color:var(--muted);font-weight:500;white-space:nowrap;}
+  .tl-body{margin-top:12px;color:#374151;font-size:.95rem;}
+  .tl-body ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .tl-body li{position:relative;padding-left:18px;}
+  .tl-body li::before{
+    content:'';position:absolute;left:0;top:9px;
+    width:5px;height:5px;border-radius:50%;background:var(--teal);
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+  .proj-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .proj-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(31,58,95,.08);border-color:#cbd5e1;}
+  .proj-tag{
+    font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:10px;
+  }
+  .proj-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px;letter-spacing:-.01em;}
+  .proj-card p{color:var(--muted);font-size:.92rem;flex-grow:1;margin-bottom:18px;}
+  .proj-metrics{display:flex;gap:18px;margin-bottom:18px;flex-wrap:wrap;}
+  .metric{display:flex;flex-direction:column;}
+  .metric-val{font-size:1.25rem;font-weight:800;color:var(--navy);line-height:1.2;}
+  .metric-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+  .stack-chip{font-size:.72rem;padding:3px 9px;border-radius:5px;background:var(--bg-alt);color:#4b5563;font-weight:600;border:1px solid var(--border);}
+  .proj-link{
+    font-size:.88rem;font-weight:700;color:var(--navy);text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;margin-top:auto;
+  }
+  .proj-link:hover{color:var(--teal);}
+  .proj-link::after{content:'→';transition:transform .2s;}
+  .proj-link:hover::after{transform:translateX(3px);}
+
+  /* CERTS */
+  .cert-list{display:flex;flex-direction:column;gap:14px;}
+  .cert-item{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;
+  }
+  .cert-name{font-weight:600;font-size:.95rem;}
+  .cert-issuer{font-size:.82rem;color:var(--muted);}
+  .cert-date{font-size:.8rem;color:var(--muted);font-weight:500;}
+
+  /* CONTACT */
+  .contact-box{text-align:center;max-width:560px;margin:0 auto;}
+  .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  .contact-links a{
+    display:flex;align-items:center;gap:8px;padding:11px 20px;
+    border:1px solid var(--border);border-radius:8px;text-decoration:none;
+    color:var(--text);font-size:.88rem;font-weight:600;background:#fff;transition:all .2s;
+  }
+  .contact-links a:hover{border-color:var(--navy);color:var(--navy);}
+
+  footer{padding:32px 0;text-align:center;font-size:.82rem;color:var(--muted);}
+
+  /* SCROLL ANIMATION */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Anshu Gudhewar</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <div class="hero-eyebrow">Data Analyst · Fresher · Pune / Remote</div>
+    <h1>Turning messy data into <span>decisions people trust.</span></h1>
+    <p class="hero-desc">
+      B.Tech in AI &amp; Data Science (2026). I build end-to-end data pipelines — cleaning,
+      validating, and visualizing data so teams can act on it with confidence.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="Anshu_Gudhewar_Data_Analyst_Resume.pdf" target="_blank">Download Resume</a>
+      <a class="btn btn-ghost" href="https://github.com/hackerxanshuman" target="_blank">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="container reveal">
+    <div class="section-label">Toolkit</div>
+    <h2>Technical Skills</h2>
+    <p class="section-intro">The tools and techniques I use to move from raw data to business insight.</p>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Data Analysis</h3>
+        <div class="chips">
+          <span class="chip">SQL</span><span class="chip">Window Functions</span>
+          <span class="chip">Python</span><span class="chip">Pandas</span>
+          <span class="chip">NumPy</span><span class="chip">EDA</span>
+          <span class="chip">Data Cleaning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Visualization</h3>
+        <div class="chips">
+          <span class="chip">Matplotlib</span><span class="chip">Seaborn</span>
+          <span class="chip">Power BI</span><span class="chip">Excel</span>
+          <span class="chip">Dashboard Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Machine Learning</h3>
+        <div class="chips">
+          <span class="chip">scikit-learn</span><span class="chip">Classification</span>
+          <span class="chip">K-Means</span><span class="chip">Model Evaluation</span>
+          <span class="chip">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">GitHub</span>
+          <span class="chip">Jupyter</span><span class="chip">VS Code</span>
+          <span class="chip">FastAPI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container reveal">
+    <div class="section-label">Where I've Worked</div>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-top">
+          <div>
+            <div class="tl-title">Data Analytics Intern</div>
+            <div class="tl-company">iStudio · Pune (Remote)</div>
+          </div>
+          <div class="tl-date">Sep 2025 – Dec 2025</div>
+        </div>
+        <div class="tl-body">
+          <ul>
+            <li>Built an end-to-end pipeline reconciling three disconnected sources: a SQLite database (47K users), 100K+ raw server log lines, and a daily EUR→USD exchange-rate feed.</li>
+            <li>Wrote a SQL window function (<code>ROW_NUMBER</code>) to isolate 14,183 currently active customers from status history; parsed JSON-like log text with Regex to extract 94,902 valid transactions while excluding 5,098 failed/error lines.</li>
+            <li>Handled missing weekend exchange rates via forward-fill on a continuous calendar, ensuring zero transactions were lost; delivered a CFO dashboard in Matplotlib showing monthly USD revenue and top-5 customers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container reveal">
+    <div class="section-label">Selected Work</div>
+    <h2>Projects</h2>
+    <p class="section-intro">Each project takes a real dataset from raw and messy to a validated, presentable result.</p>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-tag">Data Engineering</div>
+        <h3>Enterprise Data Reconciliation</h3>
+        <p>Reconciled three disconnected FinTech systems into a single audited USD revenue table with zero transaction loss.</p>
+        <div class="proj-metrics">
+          <div class="metric"><span class="metric-val">100K+</span><span class="metric-lbl">Log Lines</span></div>
+          <div class="metric"><span class="metric-val">94.9K</span><span class="metric-lbl">Valid Txns</span></div>
+          <div class="metric"><span class="metric-val">$148M</span><span class="metric-lbl">USD Revenue</span></div>
+        </div>
+        <div class="proj-stack">
+          <span class="stack-chip">Python</span><span class="stack-chip">SQL</span>
+          <span class="stack-chip">Regex</span><span class="stack-chip">Pandas</span>
+          <span class="stack-chip">Matplotlib</span>
+        </div>
+        <a class="proj-link" href="https://github.com/hackerxanshuman/Enterprise-Data-Reconciliation" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">Machine Learning</div>
+        <h3>Customer Segmentation</h3>
+        <p>Clustered 2,240 customers into four actionable segments and deployed the model behind a real-time FastAPI endpoint.</p>
+        <div class="proj-metrics">
+          <div class="metric"><span class="metric-val">2,240</span><span class="metric-lbl">Records</span></div>
+          <div class="metric"><span class="metric-val">29</span><span class="metric-lbl">Features</span></div>
+          <div class="metric"><span class="metric-val">4</span><span class="metric-lbl">Segments</span></div>
+        </div>
+        <div class="proj-stack">
+          <span class="stack-chip">Pandas</span><span class="stack-chip">scikit-learn</span>
+          <span class="stack-chip">K-Means</span><span class="stack-chip">FastAPI</span>
+        </div>
+        <a class="proj-link" href="https://github.com/hackerxanshuman/Customer-Segmentation" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-tag">Predictive Analytics</div>
+        <h3>Customer Churn Prediction</h3>
+        <p>Compared classification models on Telco churn data, hitting 92% accuracy and surfacing the top churn drivers.</p>
+        <div class="proj-metrics">
+          <div class="metric"><span class="metric-val">7,043</span><span class="metric-lbl">Records</span></div>
+          <div class="metric"><span class="metric-val">92%</span><span class="metric-lbl">Accuracy</span></div>
+          <div class="metric"><span class="metric-val">2</span><span class="metric-lbl">Models</span></div>
+        </div>
+        <div class="proj-stack">
+          <span class="stack-chip">Pandas</span><span class="stack-chip">scikit-learn</span>
+          <span class="stack-chip">Random Forest</span><span class="stack-chip">Logistic Regression</span>
+        </div>
+        <a class="proj-link" href="https://github.com/hackerxanshuman/telco-customer-churn" target="_blank">View on GitHub</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container reveal">
+    <div class="section-label">Credentials</div>
+    <h2>Certifications &amp; Training</h2>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">Data Analytics Internship &amp; Training</div>
+          <div class="cert-issuer">iStudio · ISO 9001:2015 Certified</div>
+        </div>
+        <div class="cert-date">Sep 2025 – Dec 2025</div>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">AI-ML Virtual Internship</div>
+          <div class="cert-issuer">AICTE-EduSkills &amp; Google for Developers</div>
+        </div>
+        <div class="cert-date">Jan 2024 – Mar 2024</div>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">Data Analytics Process Automation</div>
+          <div class="cert-issuer">AICTE-EduSkills &amp; Alteryx</div>
+        </div>
+        <div class="cert-date">Jul 2024 – Sep 2024</div>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">AI Powered Data Analytics Workshop</div>
+          <div class="cert-issuer">CodingWise</div>
+        </div>
+        <div class="cert-date">Nov 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container reveal">
+    <div class="contact-box">
+      <div class="section-label">Get In Touch</div>
+      <h2>Let's talk data.</h2>
+      <p class="section-intro" style="margin-bottom:0;">
+        Open to Data Analyst / Data Science internship and full-time roles in Pune or remote.
+        I reply to every message.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:anshugudhewar369@gmail.com">✉ anshugudhewar369@gmail.com</a>
+        <a href="tel:+918788725241">☎ +91 87887 25241</a>
+        <a href="https://github.com/hackerxanshuman" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/anshuman-gudhewar-38a88b382" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Anshu Gudhewar · Built from scratch
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
